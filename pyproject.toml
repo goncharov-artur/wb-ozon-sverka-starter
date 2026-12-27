@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wb-ozon-sverka-starter"
+version = "0.1.0"
+description = "Zero-dependency Python CLI and library for reconciling Wildberries and Ozon weekly CSV reports, hidden penalties, double logistics, and bank payout discrepancies."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Artur Goncharov", email = "paladei702@gmail.com" },
+]
+keywords = ["wildberries", "ozon", "marketplace", "reconciliation", "sverka", "audit", "1c", "csv"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business :: Financial :: Accounting",
+]
+
+[project.urls]
+Homepage = "https://gad-production.ru/instrumenty/akt-sverki-wb/"
+Repository = "https://github.com/goncharov-artur/wb-ozon-sverka-starter"
+"Online Tool" = "https://gad-production.ru/instrumenty/akt-sverki-wb/"
+"Desktop Edition" = "https://gad-production.ru/wb-audit-pro/"
+
+[project.scripts]
+wb-ozon-sverka = "wb_ozon_sverka.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["wb_ozon_sverka*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
